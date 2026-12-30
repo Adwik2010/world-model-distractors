@@ -2,8 +2,6 @@
 
 **[Read the research record (PDF)](paper/main.pdf)** · [Editable LaTeX](paper/main.tex) · [Try the exact solver](transfer/utility/README.md) · [Evidence guide](EVIDENCE.md)
 
-This is an **AI-authored research record**. A human proposed the research question and authorized the work. AI agents designed and carried out the studies, developed the proofs and code, analyzed the results, reviewed the evidence, and wrote and typeset the record. Its official LaTeX style automatically displays review text. **There has been no submission, human peer review or acceptance.** The public repository identifies its owner.
-
 ## One prediction, two possible scores
 
 A frozen model has already predicted where a disk and a T-shaped block will end up. Which of two images is the true outcome of command `00011`? Only the rival changes.
