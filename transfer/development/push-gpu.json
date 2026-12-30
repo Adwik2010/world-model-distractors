@@ -1,0 +1,13 @@
+{
+  "model": "push",
+  "batch": 8,
+  "total": 552,
+  "compared": 24,
+  "providers": {
+    "DmlExecutionProvider": 69
+  },
+  "seconds": 1.63821609999286,
+  "max_abs": 2.5033950805664062e-06,
+  "rmse": 6.203535463100707e-07,
+  "min_cos": 0.9999998807907104
+}

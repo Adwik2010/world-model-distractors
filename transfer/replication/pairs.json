@@ -1,0 +1,21 @@
+{
+  "seed": 2026122911,
+  "scenes": 128,
+  "any_pairs": 125,
+  "mass": 578,
+  "min_A": "135/289",
+  "min_B": "273/578",
+  "min_control": "191/289",
+  "min_vsA": "83/578",
+  "min_vsB": "91/578",
+  "fixed_A": "577/1156",
+  "fixed_B": "559/1156",
+  "fixed_control": "819/1156",
+  "fixed_vsA": "121/578",
+  "fixed_vsB": "65/289",
+  "max_A": "303/578",
+  "max_B": "291/578",
+  "max_control": "423/578",
+  "max_vsA": "76/289",
+  "max_vsB": "75/289"
+}

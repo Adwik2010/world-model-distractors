@@ -1,0 +1,6 @@
+# Byte-for-byte protocol locks and saved outputs apply on every platform.
+* -text
+*.png binary
+*.pdf binary
+*.npz binary
+*.npy binary

@@ -1,0 +1,8 @@
+-r requirements.txt
+torch==2.9.1
+pygame-ce==2.5.9
+pymunk==6.11.1
+opencv-python-headless==5.1.0.95
+safetensors==0.8.0
+requests==2.34.2
+gymnasium==1.4.0

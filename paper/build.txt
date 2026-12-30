@@ -1,0 +1,33 @@
+Build and inspection record
+
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+Clean build succeeded with pdfLaTeX and BibTeX. Final pass from the engine log:
+Output written on main.pdf (10 pages, 233095 bytes).
+
+Main text and AI use statement on pages 1–4, references on page 5, appendices on pages 6–10.
+12 bibliography entries. No undefined references, unresolved citations or overfull boxes.
+All ten pages rendered with pdftoppm and visually inspected by AI.
+Empty PDF author metadata. All fonts embedded. The stock review header is unchanged.
+The two style dependencies, conference style and bibliography style match the official kit byte for byte.
+https://media.iclr.cc/Conferences/ICLR2027/iclr-2027-style-files.zip
+
+PDF SHA-256  6d2bad60b132056ce3e35a59ca42b62fd00a7dd78becfb42aa8d5c95487b860c
+
+Embedded fonts checked with PyMuPDF
+ALVSVR+NimbusSanL-Bold
+BPMLUE+DejaVuSans-Bold
+CJXYUU+NimbusRomNo9L-Medi
+FDAEBD+CMR10
+HGGQJC+DejaVuSans
+HTYYKW+CMMI7
+KHZQLP+NimbusMonL-Regu
+KJJEQU+CMSY10
+NKBAHH+CMMI10
+PMNIMP+CMSY7
+RKHEPQ+CMR7
+UAGOMC+CMBX10
+VBBBVK+CMEX10
+XQWFHP+NimbusRomNo9L-ReguItal
+ZMIJLT+NimbusRomNo9L-Regu
+
+The record has no primary human-authored manuscript, independent human verification, submission or peer-review decision.

@@ -1,0 +1,550 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={How Much Does the Wrong Answer Change a World-Model Score?}}
+\title{How Much Does the Wrong Answer Change a World-Model Score?}
+\author{Anonymous}
+%\iclrfinalcopy
+\newcommand{\shot}[1]{\includegraphics[width=.218\linewidth,trim=63bp 64bp 29bp 65bp,clip]{figures/target-#1.png}}
+\makeatletter\let\plaininput\@@input\makeatother
+\begin{document}
+\maketitle
+\begin{center}
+\textbf{AI-authored research record.} Internal draft. Review text is from the template. No submission.
+\end{center}
+\begin{abstract}
+A model predicts one future. An evaluator decides which other future it must beat.
+In a two-choice PushT test, we change this pairing while matching the frequencies
+of queries, predictions, correct images and wrong images between tests.
+On a 128-scene replication, two pretrained models gain 14.49--36.59 and
+28.62--41.30 percentage points across all maximum-coverage pairings.
+At most 21.56\% of query mass can be retained. An observer given just the last command bit
+in addition to the scene and choices goes from a ceiling of one half to perfect accuracy.
+Yet when a separate simulator keeps the wrong block fixed and changes only the
+wrong disk, neither model changes which block it selects in 456 queries.
+We derive the exact cost in coverage of forcing a restricted observer to chance.
+\end{abstract}
+
+\section{One prediction, two tests}
+The blue disk pushes a T-shaped block. Which image follows two pulses in the final two slots?
+In Figure~\ref{fig:switch} the model predicts before seeing the choices. Both models prefer the wrong
+image when the disks coincide. Changing the alternative makes both correct. A high score
+could therefore reward knowledge of the last pulse even when earlier timing is hard to predict.
+
+\begin{figure}[h]
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\multicolumn{2}{c}{\textbf{M}\quad Same disk, both wrong}&
+\multicolumn{2}{c}{\textbf{X}\quad Other disk, both correct}\\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}
+\shot{9}&\shot{3}&\shot{9}&\shot{0}\\
+True $00011$ & Rival $10001$ & True $00011$ & Rival $11000$\\
+\multicolumn{2}{c}{A $-0.00163$ \quad B $-0.00208$}&
+\multicolumn{2}{c}{A $+0.00633$ \quad B $+0.02690$}
+\end{tabular*}
+\caption{Same query and true image in both tests (cropped for display). Rivals differ from
+truth at 277 and 804 of $224^2$ pixels. Numbers show rival minus true latent distance, positive for a correct choice.
+Labels are for the reader. Panel 1, scene 4.}
+\label{fig:switch}
+\end{figure}
+
+\paragraph{What changes?}
+\citet{lei} executes candidate plans from a common start and examines errors in predicted
+distances to a goal. \citet{contextworld} vary observed histories for paired futures.
+Here we keep the prediction and history fixed and vary which outcomes compete.
+Choice-only shortcuts \citep{balepur}, controlled pairing cycles \citep{zhou},
+background assignments \citep{li} and
+sensitivity to matching \citep{morucci} motivate reporting the entire attainable score range.
+We ask when changing pairings changes the \emph{information needed} to answer correctly,
+then check whether learned predictors follow that change.
+
+\newpage
+\section{A switch with fixed query frequencies}
+Each of 128 independent simulated scenes supplies ten queries, the placements of two identical
+pulses in five slots. A query $i$ has a plan, composite answer image $y_i$, isolated pusher and
+block images $g_i,t_i$, and last pulse bit $b_i$. Isolated renders define eligibility only.
+In a scene, allow all \textbf{M} pairs with equal $g,b$ and distinct $t$, and all \textbf{X} pairs with
+opposite $b$ and distinct $g,t$. Both require distinct $y$. We verify that within each scene $y$
+determines $(g,t,b)$, even if several plans produce it.
+
+For each test $r$, put nonnegative weights $w^r_{ij}=w^r_{ji}$ on eligible edges. Each orientation
+receives that weight. Require
+\[
+ \sum_j w^M_{ij}=\sum_j w^X_{ij}=d_i\leq 1,\qquad
+ K=\sum_i d_i,\qquad
+ A_r(f)=K^{-1}\sum_{i,j}w^r_{ij}\,c_f(i,j),
+\]
+where $c_f(i,j)$ credits choosing $y_i$ over $y_j$ for query $i$, with half for ties.
+Normalize only when $K>0$. The common row sums fix the distribution of queries, hence
+predictions and truths. Symmetry fixes the wrong-image distribution too.
+We maximize $K$ before minimizing or maximizing $A_X-A_M$ jointly. These weights may be fractional.
+Each $d_i$ is identical across tests within a design but may vary across designs.
+A separate optimization for each estimand avoids assuming that their extrema coincide.
+
+\paragraph{The missing information depends on the test.}
+Give an observer the scene, unordered pair and $b_i$. In M, swapping the query labels keeps
+its input identical and reverses the answer. Every rule choosing one image gets exactly half
+in expectation. In X a lookup of the bit of each image gives 100\%. A full plan identifies the
+answer in either test. Thus 50 points of error are unavoidable on M for this restricted view
+and zero on X. This reasoning places no such limit on a model given the full plan.
+
+\paragraph{How much data must a stricter test discard?}
+Let the observer see an arbitrary plan summary $h_i$ in place of the bit and know the design.
+Write $C$ for its best M accuracy and $S(K)$ for the largest M query mass joining equal
+summaries among all feasible designs of mass $K$. Then
+\begin{equation}
+ \min_{\text{designs at }K} C=1-\frac{S(K)}{2K}.\label{eq:cost}
+\end{equation}
+For each scene and unordered bank $\{a,b\}$, let $u_h,v_h$ be the respective truth masses at
+summary $h$. The oracle errs on mass $\sum_h\min(u_h,v_h)$. Same-summary edges account
+for at most this much undirected weight. Conversely, couple that much within each summary,
+then pair the remaining mass arbitrarily across the two images \citep{coupling}. The two sides
+have equal total weight by symmetry. This redistribution keeps every item's incidence within
+the bank and leaves X untouched. All new edges are eligible because M eligibility depends only
+on the images within the scene. Summing over banks and counting both orientations gives
+Eq.~\ref{eq:cost}. Hidden incompatibilities between identical images would invalidate this step.
+
+Thus chance is attainable exactly when $S(K)=K$. Even if unequal summaries cancel
+in a bank, the same exposure can then be achieved by matching equal summaries alone.
+This statement concerns the entire class of restricted decision rules. A particular rule
+may score poorly even when some other rule could be perfect.
+
+\paragraph{Four queries.}
+Let $a,b$ share a disk and bit zero, $c,d$ another disk and bit one. The four block images
+are distinct, as are the composites. Set $w^M_{ab}=w^M_{cd}=1$, $w^X_{ac}=w^X_{bd}=q$ and
+$w^X_{ad}=w^X_{bc}=1-q$. These are all maximum designs ($K=4$, $0\le q\le1$).
+Suppose A and B both score one on $ac,bd$ and score $(1/2,0)$ on $ad,bc$.
+At $q=1/4$ their X scores are $5/8,1/4$. The gap $(1-q)/2$ ranges from 0 to $1/2$.
+Subtracting separate extrema would suggest $[-1/2,1]$ by combining incompatible designs.
+Appendix~\ref{sec:exact} gives the exact solver.
+
+\newpage
+\section{What the frozen models and simpler rules can do}
+\textbf{Protocol.} We vary initial rotation, contact offset and approach direction in a local PushT
+simulator. Each 100\,ms slot contains a pulse of length 0.5 or an idle. Given three frames and
+two intervening five-slot histories, the official LeWM checkpoint A \citep{lewm} and a
+second checkpoint B \citep{horizon} each predict one 192-dimensional embedding
+from the next five commands. We choose the image with smaller mean squared latent distance.
+Panel 1 suggested the switch. We locked its replication before panel 2, then fixed the two-flag
+rule and display controls before panel 3. These are local protocols. Each panel uses its own
+128 draws. Both checkpoints belong to one family. Table~\ref{tab:panels} separates feasible pairings from variation across scenes.
+
+\begin{table}[h]
+\centering
+\caption{Gain in percentage points, X minus M. Each range is sharp for a fixed panel.
+The last two columns give separate descriptive 95\% scene bootstrap intervals for the
+two endpoints (10,000 draws). $n$ counts contributing scenes, $K$ is out of 1,280.}
+\label{tab:panels}
+\begin{tabular}{@{}lrrcrrr@{}}
+\toprule
+Panel & $n$ & $K$ & Model & Pairing range & Lower endpoint & Upper endpoint\\
+\midrule
+\plaininput panels.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A shortcut that survives new scenes.}
+For each candidate measure the radius of the block centroid from the initial disk center.
+If the radii differ by more than one pixel, choose the farther for a final idle and nearer for
+a pulse. Otherwise choose the farther only if both final commands are pulses.
+Table~\ref{tab:third} compares this rule with the same first decision at every gap (last bit), a
+pilot-fitted signed projection of the block centroid, a frequency rule and the learned models.
+
+\begin{table}[h]
+\centering
+\caption{Panel 3. Sharp accuracies (\%) at maximum common mass, with the same two
+candidates for every rule. The frequency rule alone uses counts in the visible condition.}
+\label{tab:third}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+Rule & M & X & Rule & M & X\\
+\midrule
+\plaininput rules.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the third panel, a single bit suffices for perfect X choices. The two-flag rule beats
+both models on M but no longer solves X for every design. To test for presentation cues,
+we collapse repeated images while retaining the original query weights, randomize
+the two positions, and score both query orientations. Predictors see no identifiers and ignore counts. The frequency baseline chooses the more frequent image
+for idle and the rarer one for a pulse.
+
+\paragraph{Legal permutations.}
+Average over every reassignment of plans within final bit and scene, including fixed points.
+This preserves pulse count, amplitude, direction and bit. On M it forces half by exchangeability.
+On panel 3 the actual minus shuffled ranges on M are $[-3.63,4.84]$ and
+$[-6.85,1.21]$ points for A and B. On X they are $[-6.35,7.36]$ and $[-3.16,3.86]$.
+Neither model shows a pairing-independent advantage for the actual order.
+Replacing each command by the mean changes amplitude. The original ten-choice gains answer a
+different question (Appendix~\ref{sec:checks}).
+
+\newpage
+\section{Which contacts survive a fairer test?}
+The original switch changes visual separation too. On panels 1 and 2, M changes 13--373
+and 7--383 pixels, while X changes 718--992 and 734--977. Block-origin distances are also disjoint, below 0.883
+canvas units in M and above 3.970 in X.
+Matching on pixel count would retain nothing. Equalizing the last two flags within M
+addresses a different problem. Figure~\ref{fig:cost} shows the best achievable control of the
+two-flag oracle, including designs that mix unequal flags.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.96\linewidth]{figures/cost.pdf}
+\caption{Smallest attainable accuracy of the best two-flag observer on M versus retained
+query mass. Labels give query units at maximum chance coverage and at maximum common mass.
+Zero mass has no score.}
+\label{fig:cost}
+\end{figure}
+
+Panels 1 and 2 retain 240 and 276 units (18.75\%, 21.56\%). At chance the maxima fall to
+50 and 60 (3.91\%, 4.69\%). All 39 and 43 newly lost scenes still have an idle-ending pair.
+They lose every eligible pulse-ending pair. The sole plan ending in $11$ cannot pair with
+another such plan. The other pulse-ending plans cannot form an eligible pair in those scenes.
+Panel 3 retains 248 units and only 40 at chance. At maximum mass the smallest possible
+two-flag ceilings are 70.00\%, 69.93\% and 71.37\% on panels 1--3.
+
+\paragraph{Fresh test with the same wrong block.}
+We changed the simulated controller and damping to let the block coast. For each query,
+its two rivals now have identical block poses and pixels. In X only the rival disk moves.
+We required at most 64 extra changed pixels and at most 10\% more than M. This fixed
+four-plan design retains 114 of 128 new scenes (456/1,280 queries, 35.625\%).
+Both models score 228/456 in each test. No query changes from correct to incorrect or vice versa. Both always
+select the block produced by the later first pulse. A disk-centroid rule using the last bit
+goes from 50\% to 100\%. A block-centroid rule using the first bit solves all 456 queries
+in both tests. Thus both the cue and a solution remain available. Appendix~\ref{sec:stress} gives the matching checks and sensitivity analysis.
+
+An exploratory check in the original simulator replaces only the rival disk in 216 panel 3
+queries. With the M block fixed, accuracy rises 14.81 and 31.48 points.
+These artificial combinations can violate contact geometry. Appendix~\ref{sec:hybrid} gives
+the paired changes and checks sensitivity to the choice of retained queries.
+
+\paragraph{Implication.}
+A benchmark should publish a restricted observer's inputs, its ceiling, the retained mass and
+the paired score range. A large gain under a change of alternatives alone says little about
+how many earlier commands a model uses. The changed controller, plan subset and remaining disk difference prevent attributing
+the original gains to visual separation alone. The result concerns retrieval in a local
+simulation. It leaves open whether these systems would plan better.
+
+\subsection*{AI use statement}
+AI agents designed the studies, reviewed the literature, developed proofs, implemented
+and ran the experiments, analyzed the data, audited the evidence and wrote and typeset
+this record. A human posed the
+question and authorized the work. Independent human verification and primary human
+authorship remain outstanding. The template header does not indicate submission or review.
+
+\newpage
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+
+\clearpage
+\appendix
+\section{Exact optimization and sampling uncertainty}\label{sec:exact}
+\paragraph{From exposure constraints to assignment.}
+Make two copies of each item, one per test. In each layer put the allowed weighted
+edges and join the two copies of item $i$ by a slack edge of weight $1-d_i$.
+This is a symmetric matrix with nonnegative entries and every row and column sum one.
+Conversely, any such matrix on these edges has the required common degrees because
+the two copies share their only slack edge. Forbidden entries include all loops.
+
+Drop symmetry temporarily and use the same symmetric support. Replacing a feasible
+matrix $P$ by $(P+P^\top)/2$ restores symmetry without changing any symmetric linear
+objective. For an edge in layer $r$ give either arc the mean of the two directional
+credits, negated in M for a gain. Thus the sum on the symmetric matrix is the
+unnormalized gain. A difference between models uses the difference of their arc
+values before optimization. Every doubly stochastic matrix is a convex combination
+of permutations, necessarily avoiding forbidden entries \citep{brualdi}. Hence maximizing
+any such objective reduces to a supported assignment \citep{kuhn}. Symmetrizing the
+selected permutation yields weights in $\{0,1/2,1\}$, even when an ordinary undirected
+matching would fail. This argument requires fractional pairing.
+
+For $n$ items there are $2n$ arcs in the permutation. The number of internal arcs is $2K$.
+After clearing denominators, shift internal costs to $[-R,0]$, where $R$ is their span.
+A slack cost $1+2nR$ gives first priority to maximum $K$. At that mass shifting costs
+adds the same constant to every feasible optimum. Solving for both signs gives sharp
+bounds. The program checks dual feasibility and equality on assigned entries.
+An independent linear program verifies the original switch. The four-query example
+runs without a simulator or model weights.
+
+\paragraph{Coverage curve.}
+Give an M arc reward $(1,\mathbf{1}\{h_i=h_j\})$ and all other arcs zero.
+The convex hull of the assignment totals is the feasible region for mass and
+equal-summary mass. To refine the upper boundary between $(a,b)$ and $(c,d)$,
+maximize $(b-d)K+(c-a)S$. If the maximum exceeds the chord, insert a maximizing
+vertex and recurse. Otherwise the entire chord is exposed. Supported assignment
+totals are integral and the finite procedure starts at zero and the largest $S$ at
+maximum $K$. Combine scenes by taking successive segments in descending slope
+order. Each scene has nonincreasing slopes, so exchanging any lower slope for an
+available higher one can only improve the total. Interpolate $S$ before evaluating
+Eq.~\ref{eq:cost}. The optimum concerns an observer adapted to the design.
+An individual rule can perform worse.
+
+\paragraph{Scene intervals.}
+For a panel with scene masses $k_s$ and extremal gain numerators $l_s,u_s$, a bootstrap
+draw with scene multiplicities $m_s$ has endpoints
+\[
+ \frac{\sum_s m_s l_s}{\sum_s m_s k_s}
+ \qquad\text{and}\qquad
+ \frac{\sum_s m_s u_s}{\sum_s m_s k_s}.
+\]
+There are no constraints across scenes. Every copy must reach its own maximum mass
+and can independently optimize its numerator. Thus these sums solve both optimizations
+in each draw exactly, with the per-scene solutions cached. The replay also compares
+direct re-solves. Sample 128 scenes with replacement, including the inactive ones.
+No draw had zero mass in Table~\ref{tab:panels}. With the additional two-flag restriction,
+zero-mass counts were 0, 0 and 1 per 10,000 draws. Such a draw has undefined accuracy
+and is omitted only from that conditional interval.
+These percentile intervals are pointwise summaries of resampling variation. They do
+not cover the whole identified set simultaneously or account for exploratory selection.
+
+\newpage
+\section{Protocol and controls}\label{sec:checks}
+\paragraph{Forecast task.}
+Each reset places a T on a 512-unit canvas, with orientation uniform on $[-\pi,\pi)$, origin
+uniform in $[176,336]^2$, and the approaching disk offset to either side by 12--48 units.
+The history contains ten commands in two blocks. The pulse direction varies within 0.27
+radians of the approach axis. The standard controller sets each slot's goal to the disk
+position plus 100 times the command and updates velocity at 10\,ms intervals with
+proportional and derivative gains 100 and 20. The slate block and blue disk are rendered at
+$224\times224$. We reset before every branch. The target is the next frame after a single
+five-command prediction. The two checkpoints come from one family. A is the official
+PushT release at revision \texttt{22b330c}. B is Latent Horizon's separately trained
+\texttt{lewm-pusht-pymunk} at \texttt{06f440d}, with different positional embeddings and
+conditional normalization. The adapter uses the same fixed command standardization
+for both. It does not certify equivalence to upstream training or planning pipelines.
+
+\paragraph{Candidate access.}
+We keep one representative per exact RGB class, with an initial weight of $k/10$ if
+$k$ plans map to it. Query caps apply to the original plans, so a class's selected mass is the
+sum of their $d_i$. Both tests show the full composite pair. For panel 3 we randomize its
+order once per edge, check reversal, and score each query on that same display with the
+correct labels exchanged. No decision routine gets an answer index, weight or rival plan.
+The count-visible condition supplies both multiplicities from the ten-plan bank. The frequency
+rule chooses the more frequent for a final idle and the less frequent for a pulse. With counts
+hidden it ties. All other rules ignore multiplicity. Within M, the check recovers exactly
+half for the last-bit and frequency rules on every edge and for the two-flag rule whenever
+both flags match. Across the three panels, the numbers of distinct scene--image cells
+are 485, 497 and 485. None conflicts on $(g,t,b)$.
+
+\paragraph{Pixel rules.}
+We average coordinates of pixels with blue minus red above 100 in the first frame and
+of candidate pixels in the two slate colors $(119,136,153)$ and $(143,163,184)$.
+Radii are distances between those centers in output pixels. The projection rule uses the
+plan direction and one sign per plan, fixed from 24 pilot scenes by the mean signed
+centroid displacement relative to other orders with the same final bit. The two-flag
+radius split was chosen after panels 1 and 2. On panel 3 the largest M radius gap is
+1.132 pixels and the smallest X gap is 0.938. The frozen split is imperfect. Its minimum M
+advantages over A and B round to 13.31 and 16.94 points.
+
+\paragraph{A fragile ranking.}
+Panel 2 also tested the pilot projection rule. Optimizing M alone retains 578 units.
+Its minimum advantages over A and B there are $83/578$ and $91/578$.
+Under the common M/X exposure constraint it beats B in M by at least $1/46$
+and loses in X by at least $37/276$. Against A its minimum M advantage is zero.
+A post hoc check on panel 3 puts its M gap over B between $-1/248$ and $53/124$.
+Thus the strict M advantage over B does not persist. These comparisons use joint
+gap extrema throughout.
+
+\paragraph{Different interventions.}
+The original locked ten-choice panel 1 comparison replaces all five commands by their mean
+and resolves distance ties by first index with duplicate RGB credit. Correct counts out of
+1,280 change from 350 to 588 for A and 410 to 697 for B when restoring the ordered plan.
+Paired 97.5\% intervals for the gains are [12.12,24.81] and [15.53,29.48] points.
+For a proposed mean $m$ of independent scene differences $D_s\in[-1,1]$, average
+$\prod_s[1+\lambda(D_s-m)/(1+m)]$ over $\lambda=1/4,1/2,3/4,1$.
+Under a mean at most $m>-1$ this nonnegative statistic has expectation at most one.
+Invert at 80, repeat with $-D_s$ and use a union bound over four tails.
+In contrast, averaging each query over the six idle-ending or four pulse-ending legal
+plans yields 46.21\% and 55.15\% versus 45.94\% and 54.45\% ordered. This expectation
+includes the original plan. Neither analysis tests equivalence.
+
+\newpage
+\section{A controlled rival under changed dynamics}\label{sec:stress}
+The stress experiment uses an independent seed and the same starting distribution.
+Development pilots used only geometry. We change the controller in \emph{both} history
+and future. At each 10\,ms substep the velocity is 400 times the mean of the current and
+previous substep commands, starting from a zero command. Space damping is 0.1.
+One pulse integrates to 19 canvas units by the end of its slot and 20 after its tail.
+This lets the T coast, while a final pulse leaves a small visible disk displacement.
+
+Use $a=10010$, $b=01010$, $c=10001$, $d=01001$.
+M pairs $ab,cd$ and X pairs $ad,bc$. All four queries have weight one.
+All ten schedules must contact the block. Require four distinct full images, the
+same T pose and isolated rendering within $ac,bd$, and distinct T renderings across
+$ab$. Require identical disk renderings within $ab,cd$ and different disks across $ac$.
+The T and disk change masks must be disjoint. The M masks must equal the T mask,
+the X masks its union with the disk mask, and the $ac,bd$ masks the disk mask alone.
+The wrong block, its displacement and its rotation are thus identical for each query
+across tests. This is a fixed design, without a maximum-mass claim.
+
+\begin{table}[h]
+\centering
+\caption{Stress sensitivity. Apply each restriction separately after the exact checks.
+A count bin requires $\lfloor M/w\rfloor=\lfloor X/w\rfloor$ for the two changed-pixel
+counts. Each positive-mass cell gives 50\% in both tests for both learned systems.
+Dashes denote an undefined accuracy.}
+\label{tab:stress}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Extra pixels allowed & 0 & 32 & 48 & 56 & 64 & 80\\
+Retained queries & 0 & 0 & 28 & 176 & 456 & 484\\
+Gain (points) & --- & --- & 0 & 0 & 0 & 0\\
+\midrule
+Count bin width $w$ & 50 & 64 & 100 & 128 & 150 & 200\\
+Retained queries & 0 & 40 & 216 & 240 & 288 & 364\\
+Gain (points) & --- & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The exact checks retain 121 of 128 scenes. A visible pusher difference is absent in seven.
+The double cutoff removes another seven. Among the 114 retained, M changes 750--1,030
+pixels and X changes 807--1,090. The increment is 46--64 pixels. Exact pixel-count equality
+is impossible with a visible added mask (Table~\ref{tab:stress}). The blue control compares
+candidate disk distances from the initial disk and chooses farther for a final idle.
+It ties on all M decisions and wins every X decision. A slate-centroid rule choosing
+farther when slot one is a pulse and nearer otherwise wins all 456 decisions in each test.
+
+\paragraph{What a zero can exclude.}
+Both systems consistently choose the block associated with the later first pulse.
+Every wrong-minus-true distance margin changes, but no sign changes.
+As a post hoc check, present $ac,bd$ instead. These pairs differ only in the disk.
+A scores 234/456 and B scores 232/456, with no ties.
+All 20,000 paired resamples of eligible scenes yield zero gains and zero gain difference.
+This degenerate bootstrap cannot establish a population zero.
+As a post hoc check, define an event if either system changes correctness on any query in a
+scene. With zero events in 114 independent eligible scenes, the one-sided exact
+95\% upper bound on this conditional probability is $1-0.05^{1/114}=0.02594$.
+This follows by inverting the probability of observing no events. It applies only to this
+fixed generator, selection rule and pair of systems. The comparison with the original
+panels changes dynamics, schedules and selection together.
+
+\newpage
+\section{Two additional sensitivity checks}\label{sec:hybrid}
+These checks were chosen after seeing the panel outcomes. They ask how much the results
+depend on changing the retained queries and on changing the two visible objects together.
+
+\paragraph{Hold the same retained queries across designs.}
+Table~\ref{tab:panels} fixes $d$ between M and X within a design. Its range also reflects
+variation in $d$ between designs. For example, 576 panel 2 queries can receive positive
+weight in at least one maximum design, yet any one design retains only 276 units.
+Let $G(w)$ denote the X minus M gain in percentage points. Create two copies of the
+maximum-mass constraints and maximize $G(w)-G(w')$ with $d_i(w)=d_i(w')$ for
+every query. This maximizes the width achievable for a single shared exposure vector,
+optimizing over that vector too. Linear programming with exact primal and dual checks
+gives the widths in Table~\ref{tab:width}. The positive lower endpoints in
+Table~\ref{tab:panels} still hold for every admissible shared vector.
+
+\begin{table}[h]
+\centering
+\caption{Maximum spread in gain, in points. Free allows each design its own exposures.
+Shared requires the two designs to retain exactly the same weight on each query.}
+\label{tab:width}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Panel & Possible queries & A free & A shared & B free & B shared\\
+\midrule
+1 & 510 & 18.33 & 5.42 & 12.50 & 3.82\\
+2 & 576 & 22.10 & 6.88 & 12.68 & 5.43\\
+3 & 534 & 18.95 & 8.06 & 13.31 & 6.05\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Change the rival disk under the original controller.}
+From each of the 54 active panel 3 scenes take the lexicographically first eligible
+quartet $i<j$ ending idle and $k<l$ ending in a pulse, with M pairs $ij,kl$ and X
+pairs $ik,jl$. Plan indices enumerate the two pulse positions in lexicographic order.
+Keep each query, prediction and true candidate fixed. Render the rival block from
+either test with the rival disk from either test without advancing physics.
+The two mixed cases are synthetic. They need not preserve the original distribution
+of rival images or correspond to feasible trajectories. The unmodified distances
+reproduce panel 3 exactly. Table~\ref{tab:render} counts all four queries per scene.
+
+\begin{table}[h]
+\centering
+\caption{Correct out of 216 per cell, no ties. The final column is the paired effect of
+changing only the rival disk, in points, with descriptive 95\% percentile intervals
+from 20,000 resamples of the 54 scenes.}
+\label{tab:render}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Rival block & M disk & X disk & X disk minus M disk\\
+\midrule
+A & M & 108 & 140 & $14.81\ [7.87,21.76]$\\
+A & X & 163 & 168 & $2.31\ [-2.78,7.41]$\\
+B & M & 105 & 173 & $31.48\ [25.46,37.50]$\\
+B & X & 173 & 190 & $7.87\ [3.24,12.96]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For M blocks the disk change improves 63 decisions and worsens 31 for A, versus
+88 and 20 for B. Maximum disk penetration rises from 1.29 to 6.85 canvas units
+in the hybrids. Even among the 108 queries with no penetration in either M-block
+display, A rises from 58 to 74 and B from 51 to 95 hits. This subset changes the query
+mix. The smaller gains with X blocks show why a single additive attribution to the disk
+would be misleading. These comparisons measure sensitivity to the displayed alternative.
+
+The two hybrid tests themselves have identical multisets of rivals, verified byte for
+byte. Switching from M block with X disk to X block with M disk leaves B at 173
+hits but corrects 41 errors and creates 41 others. This cancellation differs from the
+stress result, where no query changes correctness.
+
+\newpage
+\section{Separate pendulum diagnostic}
+This experiment tests a finite information ceiling without the M/X switch.
+In a modified Gymnasium Pendulum reset, the current angle is zero and speed is
+$j/9$ for $j\in\{-7,-5,-3,-1,1,3,5,7\}$ uniformly. Hide velocity. At step size
+$h=0.05$, inject the preceding angle $-hj/9$ and choose the preceding speed so a
+zero-torque step reaches the specified current state. Independently choose one of 252
+ten-slot plans with five torques of each sign ($\pm2$), holding each for four steps.
+The label is the terminal quadrant. For any finite view, sum the largest label count
+in each observable cell to obtain the optimal correct count. Current position and full
+plan allow 1,040 of 2,016. Adding the preceding position identifies speed on this grid
+and permits 2,016. With speed and only the first five slots, count and sum of positive
+slot indices, the ceiling is 1,772. These are exact enumerations at the chosen observation
+precision. Native velocity would remove the history ambiguity.
+
+On the 244 conflicting pairs for the latter view, four released dynamics models
+\citep{symoden} with \emph{full} state and actions achieve 113, 260, 212 and 295 hits on
+488 queries in naive, geometric, unstructured and structured order. Their inputs exceed
+the restricted view. This example cannot validate transfer of the PushT pairing effect.
+
+\section{Reproduction and evidence}
+Run the following from the project root with Python 3.12 and the listed numerical
+dependencies. Use the original bytes of the supplied files. The first command
+exercises the toy problem and generic solver. The second runs the offline evidence checks
+on labels, saved distances, pixel measurements, exposure constraints and uncertainty.
+
+\begin{verbatim}
+python -B transfer/uncertainty/example.py
+python -B verify.py
+\end{verbatim}
+
+The included evidence uses no model downloads for those checks. For a fresh CPU run,
+install the simulation dependencies and use the following from \texttt{transfer/} with
+new output directories and the pinned public weights. The download step needs network
+access. The repository omits weights. Details for the first two panels, independent
+geometry checks and action normalization are in the accompanying protocol files.
+
+\begin{verbatim}
+python -B fetch_weights.py WEIGHTS
+python -B third/run.py --generate WEIGHTS --out NEW3
+python -B overlap/generate.py WEIGHTS NEW4
+python -B overlap/replay.py NEW4 --write
+python -B factorial/generate.py WEIGHTS NEW5
+python -B factorial/replay.py NEW5 --write
+\end{verbatim}
+
+Scene seeds in panel order are 2026122907, 2026122911, 2026122917 and 2026122919.
+The stress panel and the rendering probe use three CPU threads and the original panels four. Numerical and
+rendering differences across platforms could change close comparisons.
+The branch archive includes original observations for the stress quartet and the
+distance matrices for all ten commands. The code reports all nonempty restrictions
+and records zero mass explicitly. The public artifact is an AI-generated research record.
+It has no official review status.
+\end{document}

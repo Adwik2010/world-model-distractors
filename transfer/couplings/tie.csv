@@ -1,0 +1,9 @@
+split,match,tv,ratio
+pilot,none,13/112,40/13
+pilot,slots,143/720,121/13
+pilot,outcome,impossible,impossible
+pilot,both,impossible,impossible
+confirmation,none,109/2560,277/168
+confirmation,slots,21/320,177/68
+confirmation,outcome,107/1280,380/53
+confirmation,both,189/1280,667/13

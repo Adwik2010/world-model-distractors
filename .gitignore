@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+WEIGHTS/
+*.pt
+*.safetensors
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.log
+*.synctex.gz
+NEW*/
+.DS_Store

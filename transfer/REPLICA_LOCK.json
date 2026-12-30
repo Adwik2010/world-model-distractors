@@ -1,0 +1,20 @@
+{
+  "REPLICA.md": "f861c5f2fc1f718c0579db47532a6a47e88c87ff869d68ef3abe6e8e8a741f8f",
+  "replicate.py": "5ac30662ed18937421194e7c2176fe9c396e0a818ec2617a50848452befa1fb3",
+  "switch.py": "f9e01e88c70cdab4af0be758427fb2565d8b80e32457c0f0f4f5e502348334f8",
+  "visualprobe.py": "0498b3e137d8e75271cd71a4c5ef8adfcf1f2ce6efede119b4fc9f4d6f96f903",
+  "matchtest.py": "06696f3a6b05cdfa3d5afb1cd31bb68f1f02c980bd2fb45730dd5ef9a2eea1e2",
+  "transport.py": "cfc7c9119032a90c2f510e91997ee16c4c8a2e984fdcb7bfa0b9d29f022fb51f",
+  "fairrank.py": "cd67169d9b9e88d523bf3faa019808969817c7b2ebcd5357ee484a33ba71f9a6",
+  "balance.py": "37bee66dd4cbf8e80d7fc32c795900364799a0206f7ffb50cc84ce3b851ac8ca",
+  "ablation/components.py": "40b97a5f1e2fd1aedc85b7d94d186080661e18df40bcb1e3ca6e99f0267b16e8",
+  "arena/scenes.npz": "df8897c910d94f263c61377c3c03407aed61889a82d8869a8d9ccea0c5e7dbb6",
+  "LOCK.json": "75e64f5bd51895bc0c2ce7551ffb0988ce3e8612134ae40f26fde8f8ed93b237",
+  "confirmed/scene_hashes.csv": "3bda3c2c851f2b6e6e4cbc7a9945a875fa63653ea449228773621049d9e77ce0",
+  "CONFIRM.md": "beab1543ad6558772035f3413931e1cc4daf3cdb1cce51c1a55d95b422ab6c83",
+  "confirm.py": "8d5d4ff33ba7117bea7665c4aa363de9399b9dfcbd11bfb392a2d7ce09ea7c49",
+  "frozen.py": "46af13b321f936e6e7025a43d3c47b4f76c858de7969c5988ee57f1fa1581127",
+  "fetch_weights.py": "115d5a43a68589310a5b51ed473e6e995f3798f1b5ac92dcf0662f2a3503542b",
+  "push.py": "ed541d33ce95f139705c4ae55c6c3f62d4ac5eee53a80faad604c8be2e08e7bf",
+  "arena/build.py": "cc7f912aa1701442977da73e41e245e34d58401488419c4269a58c78924ec916"
+}

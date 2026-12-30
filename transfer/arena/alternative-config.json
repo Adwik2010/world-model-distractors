@@ -1,0 +1,56 @@
+{
+  "spec": {
+    "class": "LeWM",
+    "kwargs": {
+      "encoder": {
+        "class": "CLSEncoder",
+        "kwargs": {
+          "img_size": 224,
+          "patch_size": 14,
+          "embed_dim": 192,
+          "depth": 12,
+          "num_heads": 3
+        }
+      },
+      "action_dim": 10,
+      "history": 3
+    }
+  },
+  "model": "torch_world.models.LeWM",
+  "data": "pymunk",
+  "image_size": 224,
+  "frameskip": 5,
+  "history": 3,
+  "action_dim": 10,
+  "env": {
+    "id": "swm/PushT-v1",
+    "package": "stable_worldmodel",
+    "resolution": 224
+  },
+  "normalization": {
+    "action": {
+      "mean": [
+        -0.007812755182385445,
+        0.006860560737550259
+      ],
+      "std": [
+        0.20824122428894043,
+        0.20649132132530212
+      ]
+    },
+    "proprio": {
+      "mean": [
+        228.83969116210938,
+        292.20556640625,
+        -2.9208810329437256,
+        2.5488545894622803
+      ],
+      "std": [
+        103.30992126464844,
+        98.85668182373047,
+        77.41860961914062,
+        76.7735595703125
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+scene,test,i,j,A,B
+toy,M,a,b,1/2,1/2
+toy,M,c,d,1/2,1/2
+toy,X,a,c,1,1
+toy,X,b,d,1,1
+toy,X,a,d,1/2,0
+toy,X,b,c,1/2,0

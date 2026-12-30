@@ -1,0 +1,6 @@
+system,law,mass,within_0.01deg,within_1deg,within_5deg
+native,uniform,2016,0,58,226
+native,selected_four,32,0,0,2
+native1,uniform,2016,0,44,230
+native2,uniform,2016,0,62,226
+zero,uniform,2016,0,32,196

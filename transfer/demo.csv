@@ -1,0 +1,9 @@
+cell,id,label,score_a,score_b
+north,1,red,1,0
+north,2,blue,0,1
+north,3,red,0,0
+north,4,red,0,1
+south,1,yellow,1,0
+south,2,blue,1,0
+south,3,red,0,1
+east,1,yellow,1,0

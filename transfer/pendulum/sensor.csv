@@ -1,0 +1,9 @@
+law,deg,prior_codes,mass,constant,now_plan,history_count,history_moment,history_first5,history_joint,history_plan
+uniform,0.5,8,2016,596,1040,642,818,1208,1772,2016
+uniform,1,5,2016,596,1040,636,768,1152,1516,1644
+uniform,2,3,2016,596,1040,608,726,1064,1322,1400
+uniform,5,1,2016,596,1040,596,658,840,1014,1040
+selected_four,0.5,8,32,10,12,14,16,16,16,32
+selected_four,1,5,32,10,12,12,16,16,16,28
+selected_four,2,3,32,10,12,11,14,14,14,22
+selected_four,5,1,32,10,12,10,10,10,10,12

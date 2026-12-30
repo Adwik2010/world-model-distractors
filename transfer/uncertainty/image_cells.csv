@@ -1,0 +1,4 @@
+panel,scenes,items,cells,repeated_cells,group_conflicts,target_conflicts,bit_conflicts,two_flag_conflicts
+1,128,1280,485,301,0,0,0,161
+2,128,1280,497,301,0,0,0,169
+3,128,1280,485,292,0,0,0,149

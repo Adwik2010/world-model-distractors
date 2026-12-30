@@ -1,0 +1,13 @@
+split,arm,model,mode,acc,modal,uniform,shuffled,classes,all_pairs,all_win,all_tie,moment_pairs,moment_win,moment_tie,win_incomplete,win_neither
+pilot,direction,push,ordered,0.975,0.1,0.1,0.1,240.0,1080.0,1080.0,0.0,0.0,0.0,0.0,53.0,1.0
+pilot,direction,push,pooled,0.975,0.1,0.1,0.1,240.0,1080.0,1080.0,0.0,0.0,0.0,0.0,53.0,1.0
+pilot,direction,push,reverse,0.975,0.1,0.1,0.1,240.0,1080.0,1080.0,0.0,0.0,0.0,0.0,53.0,1.0
+pilot,direction,push,persist,0.1,0.1,0.1,0.1,240.0,1080.0,0.0,1080.0,0.0,0.0,0.0,0.0,0.0
+pilot,direction,push,last,0.9791666667,0.1,0.1,0.1,240.0,1080.0,1080.0,0.0,0.0,0.0,0.0,45.0,0.0
+pilot,direction,push,unscaled,0.2583333333,0.1,0.1,0.1,240.0,1080.0,1080.0,0.0,0.0,0.0,0.0,1006.0,596.0
+pilot,direction,latent,ordered,1.0,0.1,0.1,0.1,240.0,1080.0,1080.0,0.0,0.0,0.0,0.0,0.0,0.0
+pilot,direction,latent,pooled,1.0,0.1,0.1,0.1,240.0,1080.0,1080.0,0.0,0.0,0.0,0.0,0.0,0.0
+pilot,direction,latent,reverse,1.0,0.1,0.1,0.1,240.0,1080.0,1080.0,0.0,0.0,0.0,0.0,0.0,0.0
+pilot,direction,latent,persist,0.1,0.1,0.1,0.1,240.0,1080.0,0.0,1080.0,0.0,0.0,0.0,0.0,0.0
+pilot,direction,latent,last,1.0,0.1,0.1,0.1,240.0,1080.0,1080.0,0.0,0.0,0.0,0.0,0.0,0.0
+pilot,direction,latent,unscaled,0.4,0.1,0.1,0.1,240.0,1080.0,1080.0,0.0,0.0,0.0,0.0,910.0,386.0

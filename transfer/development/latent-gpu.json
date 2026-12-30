@@ -1,0 +1,13 @@
+{
+  "model": "latent",
+  "batch": 8,
+  "total": 552,
+  "compared": 24,
+  "providers": {
+    "DmlExecutionProvider": 69
+  },
+  "seconds": 1.4884598999633454,
+  "max_abs": 0.0009878873825073242,
+  "rmse": 0.00022691824415232986,
+  "min_cos": 0.9999998211860657
+}

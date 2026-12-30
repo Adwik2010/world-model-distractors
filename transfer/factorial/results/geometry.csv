@@ -1,0 +1,5 @@
+condition,queries,penetrations,depth_median,depth_max,identical,pixels_min,pixels_median,pixels_max
+MM,216,108,0.137609,1.29226,0,19,84.5,351
+MX,216,108,0.174242,6.854062,0,137,210.5,465
+XM,216,108,0.174242,6.854062,0,600,756.0,884
+XX,216,108,0.137609,1.29226,0,718,859.5,972

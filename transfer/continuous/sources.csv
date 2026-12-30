@@ -1,0 +1,5 @@
+name,project_filename,bytes,sha256,url
+naive,single_naive_ode.tar,2590019,cbc0d62b63b8a13b5383a5d4ad73e2108d96b1a6969506268fa63b7d20ccd420,https://media.githubusercontent.com/media/Physics-aware-AI/Symplectic-ODENet/9ccc0bbea143920e5c6f1e1d0cca24e99e254e9a/experiment-single-embed/pend-naive_ode-rk4-p4.tar
+geometric,single_baseline_ode.tar,1827324,b1ca376e4a9bd1538ee0d9c95a05fcdb1bb3c86bb564bed0f963cc8950ca8fa1,https://media.githubusercontent.com/media/Physics-aware-AI/Symplectic-ODENet/9ccc0bbea143920e5c6f1e1d0cca24e99e254e9a/experiment-single-embed/pend-baseline_ode-rk4-p4.tar
+unstructured,single_hnn_ode.tar,1545016,d2767806b62f1e7bde79f85838a80d5d069548728fa8f14f5c07d93534f270be,https://media.githubusercontent.com/media/Physics-aware-AI/Symplectic-ODENet/9ccc0bbea143920e5c6f1e1d0cca24e99e254e9a/experiment-single-embed/pend-hnn_ode-rk4-p4.tar
+structured,single_hnn_ode-struct.tar,544002,3e1c68fd8f668d10d6c4ebe7c321b2cc0f6818ae10dc232d5f6aa769df843e96,https://media.githubusercontent.com/media/Physics-aware-AI/Symplectic-ODENet/9ccc0bbea143920e5c6f1e1d0cca24e99e254e9a/experiment-single-embed/pend-hnn_ode-struct-rk4-p4.tar
